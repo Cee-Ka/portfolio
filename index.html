@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phạm Công Khánh — DevOps &amp; Cloud Engineer Portfolio</title>
   <meta name="description" content="Phạm Công Khánh — DevOps &amp; Cloud Engineer portfolio showcasing CI/CD pipelines, AWS IAM modeling, and offline Docker verification." />
-  <meta name="theme-color" content="#110720" />
+  <meta name="theme-color" content="#FAF9FE" />
   <meta property="og:title" content="Phạm Công Khánh — DevOps &amp; Cloud Engineer" />
   <meta property="og:description" content="Focusing on cloud tooling, CI/CD automation, and reproducible container environments." />
   <meta property="og:type" content="website" />
@@ -18,26 +18,26 @@
   />
   <style>
     :root {
-      --bg: #110720;
-      --bg-deep: #0b0416;
-      --surface-card-1: #130428;
-      --surface-card-2: #251043;
-      --surface-glass: rgba(255, 255, 255, 0.06);
-      --border-glass: rgba(255, 255, 255, 0.12);
-      --border-purple: #693b93;
-      --purple-glow: rgba(118, 60, 172, 0.45);
-      --purple-400: #c084fc;
-      --purple-300: #d8b4fe;
-      --purple-500: #a855f7;
-      --purple-700: #7e22ce;
+      --bg: #faf9fe;
+      --bg-deep: #f3f0fa;
+      --surface-card-1: #ffffff;
+      --surface-card-2: #f5f1ff;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --border-glass: rgba(109, 40, 217, 0.14);
+      --border-purple: #7c3aed;
+      --purple-glow: rgba(139, 92, 246, 0.16);
+      --purple-400: #6d28d9;
+      --purple-300: #5b21b6;
+      --purple-500: #7c3aed;
+      --purple-700: #4c1d95;
 
-      --text: #ffffff;
-      --text-soft: rgba(255, 255, 255, 0.84);
-      --text-muted: #b8b0c8;
+      --text: #150c2b;
+      --text-soft: #31274a;
+      --text-muted: #584f70;
 
-      --accent-aws: #fb923c;
-      --accent-esp: #4ade80;
-      --accent-danger: #f87171;
+      --accent-aws: #c2410c;
+      --accent-esp: #047857;
+      --accent-danger: #b91c1c;
 
       --font-sans: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       --font-display: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
@@ -70,6 +70,15 @@
     article[id],
     footer[id] {
       scroll-margin-top: 84px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(109, 40, 217, 0.08);
+      color: var(--purple-300);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
     a {
@@ -115,10 +124,10 @@
       left: 0;
       right: 0;
       z-index: 50;
-      background: rgba(17, 7, 32, 0.82);
+      background: rgba(250, 249, 254, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(109, 40, 217, 0.12);
     }
 
     .nav-inner {
@@ -154,12 +163,12 @@
     .brand-mark svg {
       width: 34px;
       height: 34px;
-      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
+      filter: drop-shadow(0 4px 10px rgba(124, 58, 237, 0.22));
       transition: transform 200ms ease, filter 200ms ease;
     }
 
     .brand:hover .brand-mark svg {
-      filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.7));
+      filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.36));
     }
 
     .nav-links {
@@ -214,8 +223,8 @@
       position: absolute;
       inset: -24px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(118, 60, 172, 0.58) 0%, rgba(50, 15, 133, 0.25) 45%, rgba(17, 7, 32, 0) 72%);
-      filter: blur(8px);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(167, 139, 250, 0.12) 45%, rgba(250, 249, 254, 0) 72%);
+      filter: blur(10px);
       pointer-events: none;
     }
 
@@ -224,9 +233,9 @@
       width: 224px;
       height: 224px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #2d1457 0%, #17092d 70%);
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      box-shadow: 0 0 60px rgba(139, 92, 246, 0.25);
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ede9fe 78%);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: 0 20px 50px rgba(109, 40, 217, 0.14);
       display: grid;
       place-items: center;
     }
@@ -277,7 +286,7 @@
       position: relative;
       display: inline-block;
       padding: 0 8px;
-      background: linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #9333ea 100%);
+      background: linear-gradient(90deg, #6d28d9 0%, #9333ea 50%, #6d28d9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -333,7 +342,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: #93c5fd;
+      color: #1d4ed8;
       font-weight: 600;
     }
 
@@ -363,32 +372,35 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(109, 40, 217, 0.22);
+      background: #ffffff;
       color: var(--text);
+      box-shadow: 0 1px 2px rgba(21, 12, 43, 0.04);
       transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
 
     .btn:hover {
-      background: rgba(168, 85, 247, 0.16);
-      border-color: var(--purple-400);
+      background: #f3effe;
+      border-color: var(--purple-500);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #7e22ce, #581c87);
-      border-color: rgba(192, 132, 252, 0.55);
-      box-shadow: 0 6px 24px rgba(126, 34, 206, 0.35);
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      border-color: #6d28d9;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.24);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #9333ea, #6b21a8);
-      box-shadow: 0 8px 28px rgba(147, 51, 234, 0.45);
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      border-color: #5b21b6;
+      box-shadow: 0 10px 26px rgba(109, 40, 217, 0.32);
     }
 
     .btn[aria-pressed="true"] {
-      background: rgba(248, 113, 113, 0.16);
-      border-color: var(--accent-danger);
-      color: #fecaca;
+      background: #ede9fe;
+      border-color: var(--purple-400);
+      color: var(--purple-700);
     }
 
     .btn svg {
@@ -424,7 +436,7 @@
       transform: translate(-50%, -50%);
       width: min(680px, 100vw);
       height: 420px;
-      background: radial-gradient(ellipse, rgba(118, 60, 172, 0.32) 0%, rgba(17, 7, 32, 0) 70%);
+      background: radial-gradient(ellipse, rgba(139, 92, 246, 0.14) 0%, rgba(250, 249, 254, 0) 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -438,13 +450,14 @@
     }
 
     .exp-card {
-      background: linear-gradient(105deg, #130428 0%, #251043 52%, #130428 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f1ff 100%);
       border-radius: 16px;
       padding: 26px 24px;
-      border-top: 3px solid #7e22ce;
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 3px solid #7c3aed;
+      border-left: 1px solid rgba(109, 40, 217, 0.14);
+      border-right: 1px solid rgba(109, 40, 217, 0.14);
+      border-bottom: 1px solid rgba(109, 40, 217, 0.14);
+      box-shadow: 0 10px 28px -10px rgba(91, 33, 182, 0.12);
       display: flex;
       align-items: center;
       gap: 20px;
@@ -453,7 +466,7 @@
 
     .exp-card:hover {
       border-top-color: var(--purple-400);
-      box-shadow: 0 18px 40px -12px rgba(88, 28, 135, 0.65);
+      box-shadow: 0 18px 36px -12px rgba(91, 33, 182, 0.2);
     }
 
     .exp-icon {
@@ -461,11 +474,11 @@
       height: 76px;
       flex-shrink: 0;
       border-radius: 16px;
-      background: radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.28), rgba(19, 4, 40, 0.9));
-      border: 1px solid rgba(192, 132, 252, 0.28);
+      background: linear-gradient(135deg, #f3effe, #e9ddfd);
+      border: 1px solid rgba(124, 58, 237, 0.22);
       display: grid;
       place-items: center;
-      color: var(--purple-300);
+      color: var(--purple-400);
     }
 
     .exp-icon svg {
@@ -547,7 +560,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -45%);
-      background: radial-gradient(circle, rgba(147, 51, 234, 0.42) 0%, rgba(17, 7, 32, 0) 70%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(250, 249, 254, 0) 70%);
       pointer-events: none;
     }
 
@@ -567,18 +580,19 @@
       gap: 8px;
       padding: 9px 15px;
       border-radius: 999px;
-      background: rgba(37, 16, 67, 0.72);
-      border: 1px solid rgba(192, 132, 252, 0.25);
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--text-soft);
+      box-shadow: 0 2px 6px rgba(91, 33, 182, 0.05);
     }
 
     .stack-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--purple-400);
+      background: var(--purple-500);
     }
 
     .orbit-core {
@@ -587,9 +601,9 @@
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #6b21a8, #240c46 72%);
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: 0 0 55px rgba(168, 85, 247, 0.55);
+      background: radial-gradient(circle at 35% 30%, #7c3aed, #4c1d95 74%);
+      border: 1px solid rgba(109, 40, 217, 0.45);
+      box-shadow: 0 14px 36px rgba(124, 58, 237, 0.28);
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
@@ -648,13 +662,13 @@
     .glass-card {
       position: relative;
       z-index: 10;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(109, 40, 217, 0.14);
       border-radius: 16px;
       padding: 24px 26px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(21, 12, 43, 0.06);
       margin-bottom: 20px;
       width: 100%;
     }
@@ -690,7 +704,7 @@
     .media-aura {
       position: absolute;
       inset: -18px;
-      background: radial-gradient(circle, rgba(118, 60, 172, 0.42) 0%, rgba(17, 7, 32, 0) 72%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(250, 249, 254, 0) 72%);
       pointer-events: none;
       z-index: 0;
     }
@@ -698,11 +712,11 @@
     .showcase-frame {
       position: relative;
       z-index: 1;
-      background: #090314;
+      background: #ffffff;
       border-radius: 18px;
       padding: 16px;
-      border: 1px solid rgba(192, 132, 252, 0.22);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(109, 40, 217, 0.18);
+      box-shadow: 0 20px 44px rgba(91, 33, 182, 0.09);
     }
 
     .showcase-header {
@@ -726,8 +740,8 @@
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #f6f4fc;
+      border: 1px solid #e2dcf2;
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.5;
@@ -735,22 +749,27 @@
       overflow-wrap: anywhere;
     }
 
+    .status-box code {
+      background: rgba(255, 255, 255, 0.72);
+      color: inherit;
+    }
+
     .status-box.is-deny {
-      background: rgba(248, 113, 113, 0.12);
-      border-color: rgba(248, 113, 113, 0.35);
-      color: #fecaca;
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
     }
 
     .status-box.is-alarm {
-      background: rgba(74, 222, 128, 0.12);
-      border-color: rgba(74, 222, 128, 0.35);
-      color: #bbf7d0;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
     }
 
     .status-box.is-voice {
-      background: rgba(168, 85, 247, 0.15);
-      border-color: rgba(192, 132, 252, 0.4);
-      color: #e9d5ff;
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #4c1d95;
     }
 
     /* Demo 1: IAM Canvas */
@@ -761,13 +780,13 @@
       gap: 6px;
       padding: 18px 12px;
       border-radius: 12px;
-      background: #120826;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #f6f4fc;
+      border: 1px solid rgba(109, 40, 217, 0.12);
     }
 
     .iam-node {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #ffffff;
+      border: 1px solid #d8d0ea;
       border-radius: 8px;
       padding: 10px;
       transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
@@ -794,13 +813,14 @@
 
     .iam-node.is-active {
       border-color: var(--accent-aws);
-      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.2);
+      background: #fff7ed;
+      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.14);
     }
 
     .iam-node.is-blocked {
       border-color: var(--accent-danger);
-      background: rgba(248, 113, 113, 0.14);
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.25);
+      background: #fef2f2;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
     }
 
     .iam-edge {
@@ -814,7 +834,7 @@
     .iam-line {
       width: 100%;
       height: 2px;
-      background: rgba(255, 255, 255, 0.2);
+      background: #cfc6e6;
       transition: background-color 200ms ease;
     }
 
@@ -823,7 +843,7 @@
     }
 
     .iam-line.is-dashed {
-      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 4px, transparent 4px 8px);
+      background: repeating-linear-gradient(90deg, #cfc6e6 0 4px, transparent 4px 8px);
     }
 
     .iam-packet {
@@ -833,7 +853,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent-aws);
-      box-shadow: 0 0 10px var(--accent-aws);
+      box-shadow: 0 0 8px rgba(194, 65, 12, 0.5);
       opacity: 0;
       transform: translateX(0);
       transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
@@ -848,11 +868,12 @@
     .exp-strip {
       max-width: 780px;
       margin: 0 auto 64px;
-      background: linear-gradient(105deg, #130428 0%, #251043 52%, #130428 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 3px solid #7e22ce;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f1ff 100%);
+      border: 1px solid rgba(109, 40, 217, 0.14);
+      border-top: 3px solid #7c3aed;
       border-radius: 16px;
       padding: 24px 28px;
+      box-shadow: 0 10px 28px -10px rgba(91, 33, 182, 0.12);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -892,9 +913,9 @@
     }
 
     .stack-pill.is-aws {
-      background: rgba(251, 146, 60, 0.08);
-      border-color: rgba(251, 146, 60, 0.32);
-      color: #fed7aa;
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
     }
 
     .stack-pill.is-aws .stack-dot {
@@ -910,8 +931,8 @@
     }
 
     .stage-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #f6f4fc;
+      border: 1px solid #ddd6fe;
       border-radius: 8px;
       padding: 10px 8px;
       text-align: center;
@@ -936,17 +957,23 @@
     }
 
     .stage-box.is-pass {
-      border-color: rgba(74, 222, 128, 0.55);
-      background: rgba(74, 222, 128, 0.12);
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+    .stage-box.is-pass .stage-name {
+      color: #065f46;
     }
 
     .stage-box.is-fail {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(248, 113, 113, 0.14);
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+    .stage-box.is-fail .stage-name {
+      color: #991b1b;
     }
 
     .stage-box.is-skip {
-      opacity: 0.45;
+      opacity: 0.55;
       border-style: dashed;
     }
 
@@ -958,9 +985,10 @@
     }
 
     .btn.is-selected {
-      background: rgba(168, 85, 247, 0.25);
-      border-color: var(--purple-400);
-      color: #ffffff;
+      background: #ede9fe;
+      border-color: var(--purple-500);
+      color: var(--purple-700);
+      font-weight: 600;
     }
 
     .sample-note {
@@ -968,7 +996,7 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--text-muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(109, 40, 217, 0.12);
       padding-top: 10px;
       overflow-wrap: anywhere;
     }
@@ -976,7 +1004,8 @@
     /* Contact & Footer */
     .site-footer {
       padding: 72px 0 48px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(109, 40, 217, 0.12);
+      background: linear-gradient(180deg, rgba(243, 240, 250, 0) 0%, rgba(243, 240, 250, 0.75) 100%);
       text-align: center;
     }
 
@@ -1017,17 +1046,19 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: #ffffff;
+      border: 1px solid rgba(109, 40, 217, 0.22);
       display: grid;
       place-items: center;
-      color: #ffffff;
-      transition: background-color 180ms ease, border-color 180ms ease;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(21, 12, 43, 0.06);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
     .social-circle:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: var(--purple-400);
+      background: #f3effe;
+      border-color: var(--purple-500);
+      color: var(--purple-400);
     }
 
     .social-circle svg {
@@ -1038,7 +1069,7 @@
     .copyright {
       margin-top: 40px;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(109, 40, 217, 0.12);
       font-size: 13.5px;
       color: var(--text-muted);
     }
@@ -1521,15 +1552,15 @@
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="logoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E9D5FF" />
-                <stop offset="55%" stop-color="#C084FC" />
-                <stop offset="100%" stop-color="#7E22CE" />
+                <stop offset="0%" stop-color="#9333EA" />
+                <stop offset="55%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#4C1D95" />
               </linearGradient>
             </defs>
-            <path d="M20 3L34.72 11.5V28.5L20 37L5.28 28.5V11.5L20 3Z" stroke="url(#logoGrad)" stroke-width="2.1" stroke-linejoin="round" fill="rgba(126, 34, 206, 0.14)" />
-            <path d="M14.5 12.5V27.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M20 3L34.72 11.5V28.5L20 37L5.28 28.5V11.5L20 3Z" stroke="url(#logoGrad)" stroke-width="2.1" stroke-linejoin="round" fill="rgba(124, 58, 237, 0.08)" />
+            <path d="M14.5 12.5V27.5" stroke="#150C2B" stroke-width="2.4" stroke-linecap="round" />
             <path d="M25.5 13L16.5 20L25.5 27" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="25.5" cy="13" r="2.2" fill="#C084FC" />
+            <circle cx="25.5" cy="13" r="2.2" fill="#7C3AED" />
           </svg>
         </span>
         <span class="brand-name">Khánh</span>
@@ -1555,12 +1586,12 @@
             <div class="avatar-ring">
               <!-- Bespoke minimal developer workstation emblem -->
               <svg viewBox="0 0 120 120" width="128" height="128" fill="none">
-                <rect x="20" y="32" width="80" height="52" rx="8" fill="#110720" stroke="#c084fc" stroke-width="2" />
-                <rect x="28" y="40" width="64" height="34" rx="4" fill="#1e0b38" />
-                <path d="M36 52l8 6-8 6" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="48" y1="64" x2="66" y2="64" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M14 88h92l-6 9H20l-6-9z" fill="#2d1457" stroke="#c084fc" stroke-width="1.75" />
-                <circle cx="84" cy="48" r="3" fill="#fb923c" />
+                <rect x="20" y="32" width="80" height="52" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2" />
+                <rect x="28" y="40" width="64" height="34" rx="4" fill="#f3effe" />
+                <path d="M36 52l8 6-8 6" stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="48" y1="64" x2="66" y2="64" stroke="#059669" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M14 88h92l-6 9H20l-6-9z" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.75" />
+                <circle cx="84" cy="48" r="3" fill="#ea580c" />
               </svg>
             </div>
           </div>
@@ -1581,7 +1612,7 @@
               <span class="cover-highlight">
                 cloud
                 <svg class="cover-oval" viewBox="0 0 180 68" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                  <ellipse cx="90" cy="34" rx="82" ry="27" stroke="#c084fc" stroke-width="2" transform="rotate(-2 90 34)" />
+                  <ellipse cx="90" cy="34" rx="82" ry="27" stroke="#7c3aed" stroke-width="2" transform="rotate(-2 90 34)" />
                 </svg>
               </span>.
             </h1>
