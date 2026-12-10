@@ -62,7 +62,6 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     a {
@@ -181,166 +180,45 @@
 
     /* Hero Section */
     .hero {
-      display: flex;
-      align-items: center;
-      padding: 136px 0 88px;
-      position: relative;
-    }
-
-    .hero-top {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 48px;
-    }
-
-    .avatar-stage {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .avatar-glow {
-      position: absolute;
-      inset: -24px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(118, 60, 172, 0.58) 0%, rgba(50, 15, 133, 0.25) 45%, rgba(17, 7, 32, 0) 72%);
-      filter: blur(8px);
-      pointer-events: none;
-    }
-
-    .avatar-ring {
-      position: relative;
-      width: 224px;
-      height: 224px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #2d1457 0%, #17092d 70%);
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      box-shadow: 0 0 60px rgba(139, 92, 246, 0.25);
-      display: grid;
-      place-items: center;
+      padding: 148px 0 56px;
     }
 
     .hero-copy {
-      position: relative;
-    }
-
-    .hello-tag {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 17px;
-      color: var(--text-soft);
-    }
-
-    .hello-arrow {
-      width: 48px;
-      height: 36px;
-      color: var(--purple-400);
-      margin-left: -18px;
-      margin-top: 12px;
-    }
-
-    .hello-name {
-      color: var(--purple-400);
-      font-weight: 600;
+      max-width: 900px;
     }
 
     .hero-kicker {
-      font-size: 20px;
-      color: var(--text-soft);
-      margin: 0 0 6px;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
+      font-size: 16px;
+      color: var(--purple-300);
       margin: 0 0 14px;
     }
 
-    .cover-highlight {
-      position: relative;
-      display: inline-block;
-      padding: 0 8px;
-      background: linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #9333ea 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .hero-title {
+      max-width: 850px;
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 7vw, 5.4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
     }
 
-    .cover-oval {
-      position: absolute;
-      inset: -6px -12px -10px;
-      width: calc(100% + 24px);
-      height: calc(100% + 16px);
-      pointer-events: none;
+    .hero-title span {
+      color: var(--purple-400);
     }
 
     .hero-sub {
-      font-size: 15.5px;
+      max-width: 60ch;
+      font-size: 17px;
       color: var(--text-muted);
       margin: 0;
-    }
-
-    .hero-bottom {
-      margin-top: 52px;
-      max-width: 720px;
-    }
-
-    .typing-line {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
-      font-weight: 700;
-      margin: 0 0 12px;
-      line-height: 1.2;
-    }
-
-    .typing-cursor {
-      color: var(--purple-400);
-      animation: blink 1s steps(1) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .current-role {
-      font-size: 18px;
-      color: var(--text-soft);
-      margin: 0 0 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .role-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #93c5fd;
-      font-weight: 600;
-    }
-
-    .hero-bio {
-      font-size: 16px;
-      color: var(--text-muted);
-      margin: 0 0 28px;
-      max-width: 62ch;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 24px;
     }
 
     /* Buttons */
@@ -414,7 +292,7 @@
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
-      width: 680px;
+      width: min(680px, 100%);
       height: 420px;
       background: radial-gradient(ellipse, rgba(118, 60, 172, 0.32) 0%, rgba(17, 7, 32, 0) 70%);
       pointer-events: none;
@@ -1024,37 +902,6 @@
 
     /* Responsive (Tablet / Mobile 390px) */
     @media (max-width: 960px) {
-      .hero-top {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 28px;
-      }
-
-      .avatar-stage {
-        margin: 0 auto;
-        width: 220px;
-        height: 220px;
-      }
-
-      .avatar-ring {
-        width: 184px;
-        height: 184px;
-      }
-
-      .hello-arrow {
-        display: none;
-      }
-
-      .hero-bottom {
-        text-align: center;
-        margin: 36px auto 0;
-      }
-
-      .current-role,
-      .hero-actions {
-        justify-content: center;
-      }
-
       .exp-grid {
         grid-template-columns: 1fr;
       }
@@ -1090,6 +937,18 @@
     }
 
     @media (max-width: 600px) {
+      .hero {
+        padding: 112px 0 40px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 11vw, 3.6rem);
+      }
+
+      .hero-sub {
+        font-size: 15.5px;
+      }
+
       .container {
         padding: 0 16px;
       }
@@ -1183,8 +1042,8 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
-          <li><a href="#experience">Focus</a></li>
           <li><a href="#lab">Projects</a></li>
+          <li><a href="#experience">Focus</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -1195,63 +1054,10 @@
     <!-- Hero -->
     <section id="home" class="hero">
       <div class="container">
-        <div class="hero-top">
-          <div class="avatar-stage" aria-hidden="true">
-            <div class="avatar-glow"></div>
-            <div class="avatar-ring">
-              <!-- Bespoke minimal developer workstation emblem -->
-              <svg viewBox="0 0 120 120" width="128" height="128" fill="none">
-                <rect x="20" y="32" width="80" height="52" rx="8" fill="#110720" stroke="#c084fc" stroke-width="2" />
-                <rect x="28" y="40" width="64" height="34" rx="4" fill="#1e0b38" />
-                <path d="M36 52l8 6-8 6" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                <line x1="48" y1="64" x2="66" y2="64" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M14 88h92l-6 9H20l-6-9z" fill="#2d1457" stroke="#c084fc" stroke-width="1.75" />
-                <circle cx="84" cy="48" r="3" fill="#fb923c" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="hero-copy">
-            <div class="hello-tag">
-              <svg class="hello-arrow" viewBox="0 0 56 42" fill="none" aria-hidden="true">
-                <path d="M4 34C12 14 28 8 48 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-                <path d="M42 6l7 6-8 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Hello! I Am <span class="hello-name">Phạm Công Khánh</span></span>
-            </div>
-
-            <p class="hero-kicker">A Builder who</p>
-            <h1 class="hero-title">
-              Builds reliable systems,<br />
-              from code to
-              <span class="cover-highlight">
-                cloud
-                <svg class="cover-oval" viewBox="0 0 180 68" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                  <ellipse cx="90" cy="34" rx="82" ry="27" stroke="#c084fc" stroke-width="2" transform="rotate(-2 90 34)" />
-                </svg>
-              </span>.
-            </h1>
-            <p class="hero-sub">Automating pipelines, container workflows, and security checks before release.</p>
-          </div>
-        </div>
-
-        <div class="hero-bottom">
-          <p class="typing-line">
-            I’m a <span id="typing-text">DevOps &amp; Cloud Engineer</span><span class="typing-cursor" aria-hidden="true">|</span>
-          </p>
-          <p class="current-role">
-            <span>Third-year IT student at</span>
-            <span class="role-pill">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                <path d="M6 12v5c3 3 9 3 12 0v-5" />
-              </svg>
-              VNU-HCM University of Science
-            </span>
-          </p>
-          <p class="hero-bio">
-            Focusing on cloud tooling, CI/CD automation, and reproducible container environments.
-          </p>
+        <div class="hero-copy">
+          <p class="hero-kicker">Third-year Information Technology student · HCMUS</p>
+          <h1 class="hero-title">I build reliable systems from firmware to <span>cloud.</span></h1>
+          <p class="hero-sub">I automate CI pipelines, test embedded systems, and build tools for AWS access policies.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://cee-ka.github.io/AccessDenied/" target="_blank" rel="noopener">
               Open AccessDenied
@@ -1259,75 +1065,8 @@
                 <path d="M7 17L17 7" /><path d="M7 7h10v10" />
               </svg>
             </a>
-            <a class="btn" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener">
-              Download CV (PDF)
-            </a>
+            <a class="btn" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2x2 Core Engineering Focus (uniform specialty cards) -->
-    <section id="experience" class="experience-section">
-      <div class="experience-aura" aria-hidden="true"></div>
-      <div class="container">
-        <h2 class="section-title">Engineering Focus</h2>
-        <div class="exp-grid">
-          <article class="exp-card">
-            <div class="exp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><circle cx="18" cy="6" r="3" />
-                <path d="M6 9v6a3 3 0 0 0 3 3h6" /><path d="M18 9v6" />
-              </svg>
-            </div>
-            <div>
-              <h3>CI/CD Pipelines</h3>
-              <p>Designing multi-stage Jenkins and GitHub Actions workflows with automated gates and test artifact archiving.</p>
-              <a class="learn-more" href="#proj-cicd">SEE JENKINS DEMO →</a>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
-              </svg>
-            </div>
-            <div>
-              <h3>Containers &amp; Release QA</h3>
-              <p>Packaging reproducible Docker environments, offline execution checks, and checksummed release bundles.</p>
-              <a class="learn-more" href="#proj-lifemate">VIEW DOCKER CHECK →</a>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-            </div>
-            <div>
-              <h3>Cloud &amp; IAM Modeling</h3>
-              <p>Building deterministic policy and network evaluators to teach least-privilege access across AWS concepts.</p>
-              <a class="learn-more" href="#proj-accessdenied">TRY IAM SIMULATOR →</a>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M9 11l3 3L22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
-            </div>
-            <div>
-              <h3>Integration &amp; Fault Testing</h3>
-              <p>Isolating system logic for Linux unit tests, fault injection verification, and multi-service Docker integration runs.</p>
-              <a class="learn-more" href="#proj-cicd">TEST FAULT MODES →</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -1419,7 +1158,7 @@
             <div class="media-aura" aria-hidden="true"></div>
             <div class="showcase-frame">
               <div class="showcase-header">
-                <span>Jenkinsfile · Fault-Injection Runner</span>
+                <span>Pipeline simulation · Fault injection</span>
                 <span id="ci-exit-badge">EXIT 0 · PASS</span>
               </div>
               <div class="pipeline-stages" role="region" aria-label="Jenkins pipeline stages">
@@ -1507,6 +1246,71 @@
       </div>
     </section>
 
+    <!-- 2x2 Core Engineering Focus (uniform specialty cards) -->
+    <section id="experience" class="experience-section">
+      <div class="experience-aura" aria-hidden="true"></div>
+      <div class="container">
+        <h2 class="section-title">Engineering Focus</h2>
+        <div class="exp-grid">
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><circle cx="18" cy="6" r="3" />
+                <path d="M6 9v6a3 3 0 0 0 3 3h6" /><path d="M18 9v6" />
+              </svg>
+            </div>
+            <div>
+              <h3>CI/CD Pipelines</h3>
+              <p>Designing multi-stage Jenkins and GitHub Actions workflows with automated gates and test artifact archiving.</p>
+              <a class="learn-more" href="#proj-cicd">SEE JENKINS DEMO →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <div>
+              <h3>Containers &amp; Release QA</h3>
+              <p>Packaging reproducible Docker environments, offline execution checks, and checksummed release bundles.</p>
+              <a class="learn-more" href="#proj-lifemate">VIEW DOCKER CHECK →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3>Cloud &amp; IAM Modeling</h3>
+              <p>Building deterministic policy and network evaluators to teach least-privilege access across AWS concepts.</p>
+              <a class="learn-more" href="#proj-accessdenied">TRY IAM SIMULATOR →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <div>
+              <h3>Integration &amp; Fault Testing</h3>
+              <p>Isolating system logic for Linux unit tests, fault injection verification, and multi-service Docker integration runs.</p>
+              <a class="learn-more" href="#proj-cicd">TEST FAULT MODES →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Experience & Tech Stack Orbit -->
     <section id="about">
       <div class="container">
@@ -1515,7 +1319,7 @@
             <p class="exp-strip-meta">Work Experience · Sep 2025 – Apr 2026</p>
             <h2 class="exp-strip-role">Data Annotator — DataAnnotation.tech (Remote)</h2>
             <p class="exp-strip-desc">
-              Reviewed AI-generated code and technical artifacts against task requirements and quality criteria to provide structured evaluation feedback.
+              Reviewed AI-generated artifacts against task requirements and rated each output using project quality criteria, providing human feedback for model evaluation.
             </p>
           </div>
           <a class="btn" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener">
@@ -1595,38 +1399,6 @@
   <script>
     (function () {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      // Typing animation in hero (holds full title first before cycling)
-      const roles = ["DevOps & Cloud Engineer", "AWS & CI/CD Builder", "Cloud Automation Dev"];
-      const typingEl = document.getElementById("typing-text");
-      if (!reducedMotion && typingEl) {
-        let rIdx = 0;
-        let charIdx = roles[0].length;
-        let deleting = true;
-        let holdTicks = 18;
-        setInterval(function () {
-          if (holdTicks > 0) {
-            holdTicks -= 1;
-            return;
-          }
-          const target = roles[rIdx];
-          if (deleting) {
-            charIdx -= 1;
-            typingEl.textContent = target.slice(0, charIdx);
-            if (charIdx === 0) {
-              deleting = false;
-              rIdx = (rIdx + 1) % roles.length;
-            }
-          } else {
-            charIdx += 1;
-            typingEl.textContent = target.slice(0, charIdx);
-            if (charIdx === target.length) {
-              deleting = true;
-              holdTicks = 18;
-            }
-          }
-        }, 85);
-      }
 
       // 1. AccessDenied: Replay request
       const btnReplay = document.getElementById("btn-replay-iam");
