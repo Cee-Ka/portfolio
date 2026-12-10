@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm Công Khánh — DevOps &amp; Cloud Engineer Portfolio</title>
+  <meta name="description" content="Phạm Công Khánh — DevOps &amp; Cloud Engineer portfolio showcasing CI/CD pipelines, AWS IAM modeling, and offline Docker verification." />
+  <meta name="theme-color" content="#110720" />
+  <meta property="og:title" content="Phạm Công Khánh — DevOps &amp; Cloud Engineer" />
+  <meta property="og:description" content="Focusing on cloud tooling, CI/CD automation, and reproducible container environments." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #110720;
+      --bg-deep: #0b0416;
+      --surface-card-1: #130428;
+      --surface-card-2: #251043;
+      --surface-glass: rgba(255, 255, 255, 0.06);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-purple: #693b93;
+      --purple-glow: rgba(118, 60, 172, 0.45);
+      --purple-400: #c084fc;
+      --purple-300: #d8b4fe;
+      --purple-500: #a855f7;
+      --purple-700: #7e22ce;
+
+      --text: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.84);
+      --text-muted: #b8b0c8;
+
+      --accent-aws: #fb923c;
+      --accent-esp: #4ade80;
+      --accent-danger: #f87171;
+
+      --font-sans: "Poppins", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--purple-400);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--purple-500);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      border-radius: 6px;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Fixed Glass Navbar */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(17, 7, 32, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      transition: color 180ms ease;
+    }
+    .brand:hover {
+      color: var(--purple-400);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
+      transition: transform 200ms ease, filter 200ms ease;
+    }
+
+    .brand:hover .brand-mark svg {
+      filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.7));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-soft);
+      padding: 8px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-400);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      padding: 136px 0 88px;
+      position: relative;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .avatar-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-glow {
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(118, 60, 172, 0.58) 0%, rgba(50, 15, 133, 0.25) 45%, rgba(17, 7, 32, 0) 72%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2d1457 0%, #17092d 70%);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      box-shadow: 0 0 60px rgba(139, 92, 246, 0.25);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+    }
+
+    .hello-tag {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 17px;
+      color: var(--text-soft);
+    }
+
+    .hello-arrow {
+      width: 48px;
+      height: 36px;
+      color: var(--purple-400);
+      margin-left: -18px;
+      margin-top: 12px;
+    }
+
+    .hello-name {
+      color: var(--purple-400);
+      font-weight: 600;
+    }
+
+    .hero-kicker {
+      font-size: 20px;
+      color: var(--text-soft);
+      margin: 0 0 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    .cover-highlight {
+      position: relative;
+      display: inline-block;
+      padding: 0 8px;
+      background: linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #9333ea 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cover-oval {
+      position: absolute;
+      inset: -6px -12px -10px;
+      width: calc(100% + 24px);
+      height: calc(100% + 16px);
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .hero-bottom {
+      margin-top: 52px;
+      max-width: 720px;
+    }
+
+    .typing-line {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .typing-cursor {
+      color: var(--purple-400);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .current-role {
+      font-size: 18px;
+      color: var(--text-soft);
+      margin: 0 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 0 0 28px;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: var(--purple-400);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7e22ce, #581c87);
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 6px 24px rgba(126, 34, 206, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      box-shadow: 0 8px 28px rgba(147, 51, 234, 0.45);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--accent-danger);
+      color: #fecaca;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Section spacing */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 48px;
+      letter-spacing: -0.02em;
+    }
+
+    /* 2x2 Experience / Focus Cards (Figmafolio style) */
+    .experience-section {
+      position: relative;
+    }
+
+    .experience-aura {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 680px;
+      height: 420px;
+      background: radial-gradient(ellipse, rgba(118, 60, 172, 0.32) 0%, rgba(17, 7, 32, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .exp-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: linear-gradient(105deg, #130428 0%, #251043 52%, #130428 100%);
+      border-radius: 16px;
+      padding: 26px 24px;
+      border-top: 3px solid #7e22ce;
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: box-shadow 220ms ease, border-top-color 220ms ease;
+    }
+
+    .exp-card:hover {
+      border-top-color: var(--purple-400);
+      box-shadow: 0 18px 40px -12px rgba(88, 28, 135, 0.65);
+    }
+
+    .exp-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.28), rgba(19, 4, 40, 0.9));
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--purple-300);
+    }
+
+    .exp-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .exp-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .exp-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .learn-more {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--purple-400);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      min-height: 36px;
+      transition: color 180ms ease;
+    }
+    .learn-more:hover {
+      color: var(--purple-300);
+    }
+
+    /* Orbital / Stack Illustration Section */
+    .about-statement {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .about-statement p {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    .about-statement .highlight {
+      color: var(--purple-400);
+    }
+
+    .about-statement .sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+    }
+
+    .orbit-showcase {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .orbit-glow {
+      position: absolute;
+      width: 340px;
+      height: 220px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      background: radial-gradient(circle, rgba(147, 51, 234, 0.42) 0%, rgba(17, 7, 32, 0) 70%);
+      pointer-events: none;
+    }
+
+    .stack-pills {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(37, 16, 67, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .stack-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple-400);
+    }
+
+    .orbit-core {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #6b21a8, #240c46 72%);
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      box-shadow: 0 0 55px rgba(168, 85, 247, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    /* Featured Projects (Alternating Overlap Layout) */
+    .projects-section {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .featured-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .featured-row.is-reversed .featured-info {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .featured-row.is-reversed .featured-media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .featured-row.is-reversed .featured-actions {
+      justify-content: flex-end;
+    }
+
+    .featured-kicker {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--purple-400);
+      margin: 0 0 6px;
+    }
+
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .featured-row.is-reversed .glass-card {
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .glass-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .featured-media {
+      position: relative;
+    }
+
+    .media-aura {
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(circle, rgba(118, 60, 172, 0.42) 0%, rgba(17, 7, 32, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .showcase-frame {
+      position: relative;
+      z-index: 1;
+      background: #090314;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+
+    .status-box.is-deny {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    .status-box.is-alarm {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: #bbf7d0;
+    }
+
+    .status-box.is-voice {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: rgba(192, 132, 252, 0.4);
+      color: #e9d5ff;
+    }
+
+    /* Demo 1: IAM Canvas */
+    .iam-canvas {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      padding: 18px 12px;
+      border-radius: 12px;
+      background: #120826;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .iam-node {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 10px;
+      transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .iam-node-kind {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .iam-node-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .iam-node.is-active {
+      border-color: var(--accent-aws);
+      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.2);
+    }
+
+    .iam-node.is-blocked {
+      border-color: var(--accent-danger);
+      background: rgba(248, 113, 113, 0.14);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.25);
+    }
+
+    .iam-edge {
+      position: relative;
+      min-width: 28px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .iam-line {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background-color 200ms ease;
+    }
+
+    .iam-line.is-active {
+      background: var(--accent-aws);
+    }
+
+    .iam-line.is-dashed {
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 4px, transparent 4px 8px);
+    }
+
+    .iam-packet {
+      position: absolute;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-aws);
+      box-shadow: 0 0 10px var(--accent-aws);
+      opacity: 0;
+      transform: translateX(0);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+    }
+
+    .iam-packet.is-moving {
+      opacity: 1;
+      transform: translateX(20px);
+    }
+
+    /* Experience strip & Stack section */
+    .exp-strip {
+      max-width: 780px;
+      margin: 0 auto 64px;
+      background: linear-gradient(105deg, #130428 0%, #251043 52%, #130428 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 3px solid #7e22ce;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .exp-strip-role {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .exp-strip-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--purple-400);
+      margin: 0 0 8px;
+    }
+
+    .exp-strip-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    .stack-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .stack-pill.is-aws {
+      background: rgba(251, 146, 60, 0.08);
+      border-color: rgba(251, 146, 60, 0.32);
+      color: #fed7aa;
+    }
+
+    .stack-pill.is-aws .stack-dot {
+      background: var(--accent-aws);
+    }
+
+    /* Pipeline stage pills inside Jenkins / Docker demos */
+    .pipeline-stages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stage-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .stage-step {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stage-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stage-box.is-pass {
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(74, 222, 128, 0.12);
+    }
+
+    .stage-box.is-fail {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .stage-box.is-skip {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    .docker-stages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn.is-selected {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: var(--purple-400);
+      color: #ffffff;
+    }
+
+    .sample-note {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    /* Contact & Footer */
+    .site-footer {
+      padding: 72px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .site-footer h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .footer-desc {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    .footer-email {
+      color: var(--purple-400);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 12px;
+      display: inline-block;
+      transition: color 180ms ease;
+    }
+    .footer-email:hover {
+      color: var(--purple-300);
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .social-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .social-circle:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--purple-400);
+    }
+
+    .social-circle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .copyright {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive (Tablet / Mobile 390px) */
+    @media (max-width: 960px) {
+      .hero-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .avatar-stage {
+        margin: 0 auto;
+        width: 220px;
+        height: 220px;
+      }
+
+      .avatar-ring {
+        width: 184px;
+        height: 184px;
+      }
+
+      .hello-arrow {
+        display: none;
+      }
+
+      .hero-bottom {
+        text-align: center;
+        margin: 36px auto 0;
+      }
+
+      .current-role,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .exp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-row,
+      .featured-row.is-reversed {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-row.is-reversed .featured-info,
+      .featured-row.is-reversed .featured-media {
+        grid-column: auto;
+        grid-row: auto;
+        text-align: left;
+      }
+
+      .featured-row.is-reversed .featured-actions {
+        justify-content: flex-start;
+      }
+
+      .glass-card,
+      .featured-row.is-reversed .glass-card {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    .demo-inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 13.5px;
+        padding: 8px 3px;
+      }
+
+      .exp-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .iam-canvas {
+        grid-template-columns: 1fr;
+      }
+
+      .iam-edge {
+        min-width: 0;
+        height: 24px;
+        justify-content: center;
+      }
+
+      .iam-line {
+        width: 2px;
+        height: 100%;
+      }
+
+      .iam-packet {
+        left: auto;
+        top: 0;
+        transform: translateY(0);
+      }
+
+      .iam-packet.is-moving {
+        transform: translateY(12px);
+      }
+
+      .pipeline-stages,
+      .docker-stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .typing-cursor {
+        animation: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Phạm Công Khánh Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E9D5FF" />
+                <stop offset="55%" stop-color="#C084FC" />
+                <stop offset="100%" stop-color="#7E22CE" />
+              </linearGradient>
+            </defs>
+            <path d="M20 3L34.72 11.5V28.5L20 37L5.28 28.5V11.5L20 3Z" stroke="url(#logoGrad)" stroke-width="2.1" stroke-linejoin="round" fill="rgba(126, 34, 206, 0.14)" />
+            <path d="M14.5 12.5V27.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M25.5 13L16.5 20L25.5 27" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="25.5" cy="13" r="2.2" fill="#C084FC" />
+          </svg>
+        </span>
+        <span class="brand-name">Khánh</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#experience">Focus</a></li>
+          <li><a href="#lab">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="avatar-stage" aria-hidden="true">
+            <div class="avatar-glow"></div>
+            <div class="avatar-ring">
+              <!-- Bespoke minimal developer workstation emblem -->
+              <svg viewBox="0 0 120 120" width="128" height="128" fill="none">
+                <rect x="20" y="32" width="80" height="52" rx="8" fill="#110720" stroke="#c084fc" stroke-width="2" />
+                <rect x="28" y="40" width="64" height="34" rx="4" fill="#1e0b38" />
+                <path d="M36 52l8 6-8 6" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="48" y1="64" x2="66" y2="64" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M14 88h92l-6 9H20l-6-9z" fill="#2d1457" stroke="#c084fc" stroke-width="1.75" />
+                <circle cx="84" cy="48" r="3" fill="#fb923c" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <div class="hello-tag">
+              <svg class="hello-arrow" viewBox="0 0 56 42" fill="none" aria-hidden="true">
+                <path d="M4 34C12 14 28 8 48 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                <path d="M42 6l7 6-8 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Hello! I Am <span class="hello-name">Phạm Công Khánh</span></span>
+            </div>
+
+            <p class="hero-kicker">A Builder who</p>
+            <h1 class="hero-title">
+              Builds reliable systems,<br />
+              from code to
+              <span class="cover-highlight">
+                cloud
+                <svg class="cover-oval" viewBox="0 0 180 68" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <ellipse cx="90" cy="34" rx="82" ry="27" stroke="#c084fc" stroke-width="2" transform="rotate(-2 90 34)" />
+                </svg>
+              </span>.
+            </h1>
+            <p class="hero-sub">Automating pipelines, container workflows, and security checks before release.</p>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <p class="typing-line">
+            I’m a <span id="typing-text">DevOps &amp; Cloud Engineer</span><span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="current-role">
+            <span>Third-year IT student at</span>
+            <span class="role-pill">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              VNU-HCM University of Science
+            </span>
+          </p>
+          <p class="hero-bio">
+            Focusing on cloud tooling, CI/CD automation, and reproducible container environments.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://cee-ka.github.io/AccessDenied/" target="_blank" rel="noopener">
+              Open AccessDenied
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a class="btn" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener">
+              Download CV (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Core Engineering Focus (uniform specialty cards) -->
+    <section id="experience" class="experience-section">
+      <div class="experience-aura" aria-hidden="true"></div>
+      <div class="container">
+        <h2 class="section-title">Engineering Focus</h2>
+        <div class="exp-grid">
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><circle cx="18" cy="6" r="3" />
+                <path d="M6 9v6a3 3 0 0 0 3 3h6" /><path d="M18 9v6" />
+              </svg>
+            </div>
+            <div>
+              <h3>CI/CD Pipelines</h3>
+              <p>Designing multi-stage Jenkins and GitHub Actions workflows with automated gates and test artifact archiving.</p>
+              <a class="learn-more" href="#proj-cicd">SEE JENKINS DEMO →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <div>
+              <h3>Containers &amp; Release QA</h3>
+              <p>Packaging reproducible Docker environments, offline execution checks, and checksummed release bundles.</p>
+              <a class="learn-more" href="#proj-lifemate">VIEW DOCKER CHECK →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3>Cloud &amp; IAM Modeling</h3>
+              <p>Building deterministic policy and network evaluators to teach least-privilege access across AWS concepts.</p>
+              <a class="learn-more" href="#proj-accessdenied">TRY IAM SIMULATOR →</a>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <div>
+              <h3>Integration &amp; Fault Testing</h3>
+              <p>Isolating system logic for Linux unit tests, fault injection verification, and multi-service Docker integration runs.</p>
+              <a class="learn-more" href="#proj-cicd">TEST FAULT MODES →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects (Prioritized before Stack Orbit; demos showcase DevOps/Cloud work) -->
+    <section id="lab">
+      <div class="container projects-section">
+
+        <!-- Project 1: AccessDenied -->
+        <article class="featured-row" id="proj-accessdenied">
+          <div class="featured-info">
+            <p class="featured-kicker">Featured Project</p>
+            <h2 class="featured-title">AccessDenied — AWS IAM Simulator</h2>
+            <div class="glass-card">
+              <p>
+                Interactive AWS IAM &amp; network simulator powered by a deterministic 7-step evaluator across IAM Roles, SCPs, Permission Boundaries, S3, EC2, Lambda, DynamoDB, KMS, and VPC concepts. Verified by 222 Vitest checks, zero-dependency Python CI tools (<code>ci_gate.py</code>, <code>audit_bundle.py</code>, <code>smoke_test.py</code>), and a non-root Nginx container.
+              </p>
+            </div>
+            <div class="featured-actions">
+              <a class="btn btn-primary" href="https://cee-ka.github.io/AccessDenied/" target="_blank" rel="noopener">
+                Open app
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+                </svg>
+              </a>
+              <button type="button" class="btn" id="btn-replay-iam">Replay request</button>
+              <a class="btn" href="https://github.com/Cee-Ka/AccessDenied" target="_blank" rel="noopener" aria-label="AccessDenied GitHub repository">
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="featured-media">
+            <div class="media-aura" aria-hidden="true"></div>
+            <div class="showcase-frame">
+              <div class="showcase-header">
+                <span>Stage 1.2 · The Curious Teammate</span>
+                <span>s3:GetObject</span>
+              </div>
+              <div class="iam-canvas" role="img" aria-label="IAM evaluation path from intern-alice to S3 bucket">
+                <div class="iam-node is-active" id="iam-node-user">
+                  <span class="iam-node-kind">Principal</span>
+                  <span class="iam-node-name">intern-alice</span>
+                </div>
+                <div class="iam-edge">
+                  <div class="iam-line" id="iam-line-1"></div>
+                  <span class="iam-packet" id="iam-packet-1" aria-hidden="true"></span>
+                </div>
+                <div class="iam-node" id="iam-node-gate">
+                  <span class="iam-node-kind">Policy Gate</span>
+                  <span class="iam-node-name" id="iam-gate-label">Explicit Deny</span>
+                </div>
+                <div class="iam-edge">
+                  <div class="iam-line is-dashed"></div>
+                </div>
+                <div class="iam-node">
+                  <span class="iam-node-kind">Resource</span>
+                  <span class="iam-node-name">/salaries/*</span>
+                </div>
+              </div>
+              <div class="status-box is-deny" id="iam-status" aria-live="polite">
+                403 AccessDenied — Explicit Deny on <code>company-reports/salaries/*</code> overrides Allow.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Jenkins CI & Integration Stack (Reversed) -->
+        <article class="featured-row is-reversed" id="proj-cicd">
+          <div class="featured-info">
+            <p class="featured-kicker">Featured Project</p>
+            <h2 class="featured-title">Smart Security — Jenkins CI &amp; Integration Stack</h2>
+            <div class="glass-card">
+              <p>
+                Built the Jenkins pipeline, Linux unit-test isolation, Python fault-injection runner (<code>logic_bug</code>, <code>compile_error</code>), and 4-check Docker Compose integration suite (Mosquitto MQTT + Node-RED + mock HTTP endpoints) with JUnit XML and log archiving.
+              </p>
+            </div>
+            <div class="featured-actions">
+              <a class="btn" href="https://github.com/Cee-Ka/esp32-smart-lighting-security/blob/main/Jenkinsfile" target="_blank" rel="noopener">
+                Jenkinsfile
+              </a>
+              <a class="btn" href="https://github.com/Cee-Ka/esp32-smart-lighting-security" target="_blank" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="featured-media">
+            <div class="media-aura" aria-hidden="true"></div>
+            <div class="showcase-frame">
+              <div class="showcase-header">
+                <span>Jenkinsfile · Fault-Injection Runner</span>
+                <span id="ci-exit-badge">EXIT 0 · PASS</span>
+              </div>
+              <div class="pipeline-stages" role="region" aria-label="Jenkins pipeline stages">
+                <div class="stage-box is-pass" id="ci-stage-static">
+                  <span class="stage-step">Stage 1</span>
+                  <span class="stage-name">Static Check</span>
+                </div>
+                <div class="stage-box is-pass" id="ci-stage-compile">
+                  <span class="stage-step">Stage 2</span>
+                  <span class="stage-name">Host Build</span>
+                </div>
+                <div class="stage-box is-pass" id="ci-stage-unit">
+                  <span class="stage-step">Stage 3</span>
+                  <span class="stage-name">Unit Tests</span>
+                </div>
+                <div class="stage-box is-pass" id="ci-stage-int">
+                  <span class="stage-step">Stage 4</span>
+                  <span class="stage-name">Docker Stack</span>
+                </div>
+              </div>
+              <div class="demo-inline-controls">
+                <button type="button" class="btn is-selected" data-fault="ok" aria-pressed="true">FAULT_MODE=ok</button>
+                <button type="button" class="btn" data-fault="logic_bug" aria-pressed="false">logic_bug</button>
+                <button type="button" class="btn" data-fault="compile_error" aria-pressed="false">compile_error</button>
+              </div>
+              <div class="status-box is-alarm" id="ci-status" aria-live="polite">
+                PASS (exit 0) — Static checks, host C++ unit tests, and 4 Docker integration checks archived to <code>reports/*.xml</code>.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: LifeMate Offline Docker Packaging -->
+        <article class="featured-row" id="proj-lifemate">
+          <div class="featured-info">
+            <p class="featured-kicker">Featured Project · Team submission</p>
+            <h2 class="featured-title">LifeMate — Offline Docker &amp; Release Pipeline</h2>
+            <div class="glass-card">
+              <p>
+                Contributed reproducible container packaging (<code>docker/build.sh</code>), <code>--network none</code> offline verification, and atomic <code>tar.gz</code> + MD5/SHA-256 export for a Zalo AI Challenge 2026 Track 1 team submission. The submitted team system finished all 625 private test runs within the 27s per-sample limit (0 runtime errors; public benchmark score 59.12).
+              </p>
+            </div>
+            <div class="featured-actions">
+              <a class="btn" href="https://github.com/Cee-Ka/ZALAI-lifemate/blob/main/docker/build.sh" target="_blank" rel="noopener">build.sh</a>
+              <a class="btn" href="https://github.com/Cee-Ka/ZALAI-lifemate" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="featured-media">
+            <div class="media-aura" aria-hidden="true"></div>
+            <div class="showcase-frame">
+              <div class="showcase-header">
+                <span>docker/build.sh · Offline Verification</span>
+                <span id="docker-step-badge">Stage: test</span>
+              </div>
+              <div class="docker-stages">
+                <div class="stage-box is-pass" id="dk-stage-build">
+                  <span class="stage-step">1. build</span>
+                  <span class="stage-name">Stage Guard</span>
+                </div>
+                <div class="stage-box is-pass" id="dk-stage-test">
+                  <span class="stage-step">2. test</span>
+                  <span class="stage-name">--network none</span>
+                </div>
+                <div class="stage-box" id="dk-stage-export">
+                  <span class="stage-step">3. export</span>
+                  <span class="stage-name">SHA-256 Tar</span>
+                </div>
+              </div>
+              <div class="demo-inline-controls">
+                <button type="button" class="btn" data-docker="build" aria-pressed="false">build</button>
+                <button type="button" class="btn is-selected" data-docker="test" aria-pressed="true">test (--network none)</button>
+                <button type="button" class="btn" data-docker="export" aria-pressed="false">export (.sha256)</button>
+              </div>
+              <div class="status-box is-voice" id="docker-status" aria-live="polite">
+                <code>docker run --rm --network none ... bash /code/predict.sh</code> — offline container verified against sample V4 input (<code>create_reminder</code> schema output).
+              </div>
+              <div class="sample-note">
+                Verified sample: “Nhắc tôi uống thuốc huyết áp lúc bảy giờ tối mỗi ngày” → <code>create_reminder(19:00, daily)</code>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Experience & Tech Stack Orbit -->
+    <section id="about">
+      <div class="container">
+        <article class="exp-strip" aria-label="Work experience">
+          <div>
+            <p class="exp-strip-meta">Work Experience · Sep 2025 – Apr 2026</p>
+            <h2 class="exp-strip-role">Data Annotator — DataAnnotation.tech (Remote)</h2>
+            <p class="exp-strip-desc">
+              Reviewed AI-generated code and technical artifacts against task requirements and quality criteria to provide structured evaluation feedback.
+            </p>
+          </div>
+          <a class="btn" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener">
+            Full CV (PDF)
+          </a>
+        </article>
+
+        <div class="about-statement">
+          <p>
+            Looking to join a <span class="highlight">Cloud &amp; DevOps team</span>
+            <span class="sub">focused on reproducible builds, automated testing, and reliable infrastructure</span>
+          </p>
+        </div>
+
+        <div class="orbit-showcase">
+          <div class="orbit-glow" aria-hidden="true"></div>
+          <div>
+            <div class="stack-group-label">Practiced in CI/CD, Containers &amp; Linux</div>
+            <div class="stack-pills">
+              <span class="stack-pill"><span class="stack-dot"></span>Jenkins</span>
+              <span class="stack-pill"><span class="stack-dot"></span>GitHub Actions</span>
+              <span class="stack-pill"><span class="stack-dot"></span>Docker &amp; Compose</span>
+              <span class="stack-pill"><span class="stack-dot"></span>Linux &amp; Bash</span>
+              <span class="stack-pill"><span class="stack-dot"></span>Python</span>
+              <span class="stack-pill"><span class="stack-dot"></span>Nginx</span>
+              <span class="stack-pill"><span class="stack-dot"></span>Git</span>
+              <span class="stack-pill"><span class="stack-dot"></span>TypeScript</span>
+            </div>
+          </div>
+          <div>
+            <div class="stack-group-label">AWS Concepts Modeled in AccessDenied</div>
+            <div class="stack-pills">
+              <span class="stack-pill is-aws"><span class="stack-dot"></span>IAM Roles &amp; Policies</span>
+              <span class="stack-pill is-aws"><span class="stack-dot"></span>Organizations SCPs</span>
+              <span class="stack-pill is-aws"><span class="stack-dot"></span>S3 / EC2 / VPC Endpoints</span>
+              <span class="stack-pill is-aws"><span class="stack-dot"></span>Lambda / DynamoDB / KMS</span>
+            </div>
+          </div>
+          <div class="orbit-core">DEVOPS &amp;<br />CLOUD</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact / Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="footer-desc">
+        Seeking a DevOps / Cloud Engineer Intern role (Jan 4 – Jun 25, 2027, 5 days/week). Always happy to talk AWS IAM, CI/CD pipelines, or container automation.
+      </p>
+      <a class="footer-email" href="mailto:ceeka.work@gmail.com">ceeka.work@gmail.com</a>
+
+      <div class="social-row">
+        <a class="social-circle" href="https://github.com/Cee-Ka" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
+        <a class="social-circle" href="https://www.linkedin.com/in/kh%C3%A1nh-ph%E1%BA%A1m-c%C3%B4ng-b94140333" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.23 0z" />
+          </svg>
+        </a>
+        <a class="social-circle" href="./cv/Pham-Cong-Khanh-CV.pdf" target="_blank" rel="noopener" aria-label="CV PDF">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="copyright">© 2026 Phạm Công Khánh</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Typing animation in hero (holds full title first before cycling)
+      const roles = ["DevOps & Cloud Engineer", "AWS & CI/CD Builder", "Cloud Automation Dev"];
+      const typingEl = document.getElementById("typing-text");
+      if (!reducedMotion && typingEl) {
+        let rIdx = 0;
+        let charIdx = roles[0].length;
+        let deleting = true;
+        let holdTicks = 18;
+        setInterval(function () {
+          if (holdTicks > 0) {
+            holdTicks -= 1;
+            return;
+          }
+          const target = roles[rIdx];
+          if (deleting) {
+            charIdx -= 1;
+            typingEl.textContent = target.slice(0, charIdx);
+            if (charIdx === 0) {
+              deleting = false;
+              rIdx = (rIdx + 1) % roles.length;
+            }
+          } else {
+            charIdx += 1;
+            typingEl.textContent = target.slice(0, charIdx);
+            if (charIdx === target.length) {
+              deleting = true;
+              holdTicks = 18;
+            }
+          }
+        }, 85);
+      }
+
+      // 1. AccessDenied: Replay request
+      const btnReplay = document.getElementById("btn-replay-iam");
+      const nodeGate = document.getElementById("iam-node-gate");
+      const line1 = document.getElementById("iam-line-1");
+      const packet1 = document.getElementById("iam-packet-1");
+      const gateLabel = document.getElementById("iam-gate-label");
+      const iamStatus = document.getElementById("iam-status");
+      let iamTimer = null;
+
+      btnReplay.addEventListener("click", function () {
+        if (iamTimer) clearTimeout(iamTimer);
+        nodeGate.classList.remove("is-blocked");
+        line1.classList.remove("is-active");
+        packet1.classList.remove("is-moving");
+        gateLabel.textContent = "Evaluating...";
+        iamStatus.classList.remove("is-deny");
+        iamStatus.textContent = "Evaluating request: intern-alice -> s3:GetObject on /salaries/*";
+
+        if (reducedMotion) {
+          line1.classList.add("is-active");
+          nodeGate.classList.add("is-blocked");
+          gateLabel.textContent = "Blocked: Deny";
+          iamStatus.classList.add("is-deny");
+          iamStatus.innerHTML = "403 AccessDenied — Explicit Deny on <code>company-reports/salaries/*</code> overrides Allow.";
+          return;
+        }
+
+        requestAnimationFrame(function () {
+          line1.classList.add("is-active");
+          packet1.classList.add("is-moving");
+        });
+
+        iamTimer = setTimeout(function () {
+          packet1.classList.remove("is-moving");
+          nodeGate.classList.add("is-blocked");
+          gateLabel.textContent = "Blocked: Deny";
+          iamStatus.classList.add("is-deny");
+          iamStatus.innerHTML = "403 AccessDenied — Explicit Deny on <code>company-reports/salaries/*</code> overrides Allow.";
+        }, 440);
+      });
+
+      // 2. Jenkins CI Fault-Injection Demo
+      const faultButtons = Array.from(document.querySelectorAll("[data-fault]"));
+      const ciBadge = document.getElementById("ci-exit-badge");
+      const ciStatus = document.getElementById("ci-status");
+      const sStatic = document.getElementById("ci-stage-static");
+      const sCompile = document.getElementById("ci-stage-compile");
+      const sUnit = document.getElementById("ci-stage-unit");
+      const sInt = document.getElementById("ci-stage-int");
+
+      const faultStates = {
+        ok: {
+          badge: "EXIT 0 · PASS",
+          classes: ["is-pass", "is-pass", "is-pass", "is-pass"],
+          statusClass: "is-alarm",
+          html: "PASS (exit 0) — Static checks, host C++ unit tests, and 4 Docker integration checks archived to <code>reports/*.xml</code>."
+        },
+        logic_bug: {
+          badge: "EXIT 1 · CAUGHT IN UNIT TEST",
+          classes: ["is-pass", "is-pass", "is-fail", "is-skip"],
+          statusClass: "is-deny",
+          html: "FAIL (exit 1) — Fault injected (<code>logic_bug</code>): compiled cleanly, then caught by host unit test assertion before Docker integration ran."
+        },
+        compile_error: {
+          badge: "EXIT 1 · CAUGHT IN BUILD",
+          classes: ["is-pass", "is-fail", "is-skip", "is-skip"],
+          statusClass: "is-deny",
+          html: "FAIL (exit 1) — Fault injected (<code>compile_error</code>): rejected at host build stage before unit tests or containers ran."
+        }
+      };
+
+      faultButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const mode = btn.getAttribute("data-fault");
+          const cfg = faultStates[mode];
+          if (!cfg) return;
+
+          faultButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+
+          [sStatic, sCompile, sUnit, sInt].forEach(function (el, idx) {
+            el.className = "stage-box " + cfg.classes[idx];
+          });
+
+          ciBadge.textContent = cfg.badge;
+          ciStatus.className = "status-box " + cfg.statusClass;
+          ciStatus.innerHTML = cfg.html;
+        });
+      });
+
+      // 3. LifeMate: docker/build.sh Offline Packaging Demo
+      const dockerButtons = Array.from(document.querySelectorAll("[data-docker]"));
+      const dkBadge = document.getElementById("docker-step-badge");
+      const dkStatus = document.getElementById("docker-status");
+      const dkBuild = document.getElementById("dk-stage-build");
+      const dkTest = document.getElementById("dk-stage-test");
+      const dkExport = document.getElementById("dk-stage-export");
+
+      const dockerStates = {
+        build: {
+          badge: "Stage: build",
+          classes: ["is-pass", "", ""],
+          html: "<code>bash docker/build.sh build</code> — Verified staged V4 artifacts and rejected forbidden cache/checkpoint files before building <code>zac2026_lifemate_zalai:v1</code>."
+        },
+        test: {
+          badge: "Stage: test",
+          classes: ["is-pass", "is-pass", ""],
+          html: "<code>docker run --rm --network none ... bash /code/predict.sh</code> — offline container verified against sample V4 input (<code>create_reminder</code> schema output)."
+        },
+        export: {
+          badge: "Stage: export",
+          classes: ["is-pass", "is-pass", "is-pass"],
+          html: "<code>docker save | gzip &gt; zac2026_ZALAI.tar.gz</code> — atomic export completed with matching <code>.md5</code> and <code>.sha256</code> manifest checksums."
+        }
+      };
+
+      dockerButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const step = btn.getAttribute("data-docker");
+          const cfg = dockerStates[step];
+          if (!cfg) return;
+
+          dockerButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+
+          [dkBuild, dkTest, dkExport].forEach(function (el, idx) {
+            el.className = "stage-box " + cfg.classes[idx];
+          });
+
+          dkBadge.textContent = cfg.badge;
+          dkStatus.innerHTML = cfg.html;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
