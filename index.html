@@ -204,7 +204,17 @@
     }
 
     .hero-title span {
+      display: inline-block;
+      position: relative;
       color: var(--purple-400);
+    }
+
+    .hero-title svg {
+      position: absolute;
+      inset: -3% -8%;
+      width: 116%;
+      height: 113%;
+      pointer-events: none;
     }
 
     .hero-sub {
@@ -1056,7 +1066,9 @@
       <div class="container">
         <div class="hero-copy">
           <p class="hero-kicker">Third-year Information Technology student · HCMUS</p>
-          <h1 class="hero-title">I build reliable systems from firmware to <span>cloud.</span></h1>
+          <h1 class="hero-title">I test what happens when hardware meets the <span>cloud<svg viewBox="0 0 180 68" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <ellipse cx="90" cy="34" rx="84" ry="28" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" transform="rotate(-3 90 34)" />
+            </svg></span>.</h1>
           <p class="hero-sub">I automate CI pipelines, test embedded systems, and build tools for AWS access policies.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://cee-ka.github.io/AccessDenied/" target="_blank" rel="noopener">
