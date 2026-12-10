@@ -52,6 +52,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -62,7 +63,13 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    section[id],
+    article[id],
+    footer[id] {
+      scroll-margin-top: 84px;
     }
 
     a {
@@ -407,6 +414,7 @@
     /* 2x2 Experience / Focus Cards (Figmafolio style) */
     .experience-section {
       position: relative;
+      overflow: clip;
     }
 
     .experience-aura {
@@ -414,7 +422,7 @@
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
-      width: 680px;
+      width: min(680px, 100vw);
       height: 420px;
       background: radial-gradient(ellipse, rgba(118, 60, 172, 0.32) 0%, rgba(17, 7, 32, 0) 70%);
       pointer-events: none;
@@ -670,6 +678,11 @@
       gap: 12px;
     }
 
+    .featured-info,
+    .featured-media {
+      min-width: 0;
+    }
+
     .featured-media {
       position: relative;
     }
@@ -694,13 +707,19 @@
 
     .showcase-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 4px 10px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--text-muted);
       margin-bottom: 12px;
+    }
+
+    .showcase-header > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .status-box {
@@ -713,6 +732,7 @@
       font-size: 12px;
       line-height: 1.5;
       color: var(--text-soft);
+      overflow-wrap: anywhere;
     }
 
     .status-box.is-deny {
@@ -950,6 +970,7 @@
       color: var(--text-muted);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 10px;
+      overflow-wrap: anywhere;
     }
 
     /* Contact & Footer */
@@ -1090,8 +1111,24 @@
     }
 
     @media (max-width: 600px) {
+      section[id],
+      article[id],
+      footer[id] {
+        scroll-margin-top: 72px;
+      }
+
       .container {
         padding: 0 16px;
+      }
+
+      .nav-inner {
+        height: 62px;
+      }
+
+      .brand-mark,
+      .brand-mark svg {
+        width: 32px;
+        height: 32px;
       }
 
       .brand-name {
@@ -1099,26 +1136,231 @@
       }
 
       .nav-links {
-        gap: 10px;
+        gap: 14px;
       }
 
       .nav-links a {
         font-size: 13.5px;
-        padding: 8px 3px;
+        padding: 10px 4px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* Mobile Hero */
+      .hero {
+        padding: 86px 0 40px;
+      }
+
+      .hero-top {
+        gap: 18px;
+      }
+
+      .avatar-stage {
+        width: 136px;
+        height: 136px;
+      }
+
+      .avatar-glow {
+        inset: -16px;
+      }
+
+      .avatar-ring {
+        width: 118px;
+        height: 118px;
+      }
+
+      .avatar-ring svg {
+        width: 70px;
+        height: 70px;
+      }
+
+      .hello-tag {
+        font-size: 14.5px;
+        margin-bottom: 10px;
+      }
+
+      .hero-kicker {
+        font-size: 15.5px;
+        margin-bottom: 4px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 7.8vw, 2.35rem);
+        line-height: 1.15;
+        margin-bottom: 12px;
+      }
+
+      .cover-highlight {
+        padding: 0 6px;
+        margin-left: 4px;
+      }
+
+      .cover-oval {
+        inset: -4px -9px -7px;
+        width: calc(100% + 18px);
+        height: calc(100% + 11px);
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        line-height: 1.55;
+        max-width: 34ch;
+        margin: 0 auto;
+      }
+
+      .hero-bottom {
+        margin-top: 24px;
+      }
+
+      .typing-line {
+        font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+        margin-bottom: 10px;
+        min-height: 1.4em;
+      }
+
+      .current-role {
+        font-size: 14.5px;
+        margin-bottom: 12px;
+        gap: 4px 6px;
+      }
+
+      .hero-bio {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 auto 20px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        gap: 5px;
+        padding: 0 10px;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+
+      /* Mobile Sections */
+      section {
+        padding: 52px 0;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+        margin-bottom: 28px;
+      }
+
+      /* Compact horizontal Engineering Focus cards */
+      .exp-grid {
+        gap: 14px;
       }
 
       .exp-card {
-        flex-direction: column;
+        flex-direction: row;
         align-items: flex-start;
+        padding: 18px 16px;
+        gap: 14px;
+      }
+
+      .exp-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+      }
+
+      .exp-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .exp-card h3 {
+        font-size: 16.5px;
+        margin-bottom: 5px;
+      }
+
+      .exp-card p {
+        font-size: 13.5px;
+        margin-bottom: 8px;
+      }
+
+      .learn-more {
+        font-size: 11.5px;
+        padding: 4px 0;
+        min-height: 32px;
+      }
+
+      /* Mobile Featured Projects */
+      .projects-section {
+        gap: 56px;
+      }
+
+      .featured-row {
+        gap: 22px;
+      }
+
+      .featured-kicker {
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .featured-title {
+        font-size: 1.45rem;
+        margin-bottom: 14px;
+      }
+
+      .glass-card {
+        padding: 18px 16px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+      }
+
+      .glass-card p {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .featured-actions {
+        gap: 8px;
+      }
+
+      .featured-actions .btn {
+        font-size: 13px;
+        min-height: 40px;
+        padding: 0 14px;
+      }
+
+      .media-aura {
+        inset: -10px;
+      }
+
+      .showcase-frame {
+        padding: 13px;
+        border-radius: 14px;
+      }
+
+      .showcase-header {
+        font-size: 11px;
+        margin-bottom: 10px;
       }
 
       .iam-canvas {
         grid-template-columns: 1fr;
+        padding: 12px 10px;
+      }
+
+      .iam-node {
+        padding: 8px 10px;
       }
 
       .iam-edge {
         min-width: 0;
-        height: 24px;
+        height: 20px;
         justify-content: center;
       }
 
@@ -1134,12 +1376,124 @@
       }
 
       .iam-packet.is-moving {
-        transform: translateY(12px);
+        transform: translateY(10px);
       }
 
-      .pipeline-stages,
-      .docker-stages {
+      .pipeline-stages {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .docker-stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .stage-box {
+        padding: 8px 5px;
+      }
+
+      .stage-step {
+        font-size: 9px;
+      }
+
+      .stage-name {
+        font-size: 10.5px;
+      }
+
+      .demo-inline-controls {
+        gap: 6px;
+      }
+
+      .demo-inline-controls .btn {
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+
+      .status-box {
+        font-size: 11.5px;
+        padding: 9px 10px;
+      }
+
+      .sample-note {
+        font-size: 11px;
+      }
+
+      /* Experience strip, Orbit & Footer */
+      .exp-strip {
+        padding: 20px 18px;
+        margin-bottom: 44px;
+        gap: 14px;
+      }
+
+      .exp-strip-role {
+        font-size: 16.5px;
+      }
+
+      .exp-strip .btn {
+        width: 100%;
+      }
+
+      .about-statement {
+        margin-bottom: 28px;
+      }
+
+      .about-statement p {
+        font-size: 19px;
+      }
+
+      .about-statement .sub {
+        font-size: 13.5px;
+        margin-top: 6px;
+      }
+
+      .orbit-showcase {
+        padding: 20px 4px;
+        gap: 20px;
+      }
+
+      .orbit-glow {
+        width: 260px;
+        height: 180px;
+      }
+
+      .stack-pills {
+        gap: 8px;
+      }
+
+      .stack-pill {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+
+      .orbit-core {
+        width: 96px;
+        height: 96px;
+        font-size: 12px;
+      }
+
+      .site-footer {
+        padding: 52px 0 36px;
+      }
+
+      .footer-desc {
+        font-size: 14.5px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .docker-stages {
+        grid-template-columns: 1fr;
       }
     }
 
